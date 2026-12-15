@@ -1,0 +1,56 @@
+{
+  "allowedAxioms" : [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "citations" : [
+    {
+      "codeFingerprint" : "a8cbf851da89e96307daf542ac3e05b4e3dc5d69073124a2c9386e78a2574097",
+      "declaration" : "SeatbeltProofs.effectiveRuleAction(previousAction:candidateAction:candidateMatches:)",
+      "line" : 8,
+      "path" : "Sources/AemiSeatbelt/SeatbeltProofs.swift",
+      "reference" : "smt2:effectiveRuleAction",
+      "role" : "realizes",
+      "statementFingerprint" : "9bcfc44ef2c1bc1be67f994e05bc0401b7a6af440cfe8d544e86e94d1c78b918"
+    },
+    {
+      "codeFingerprint" : "1fa2ce8fbf2aecd3b367344bc7f04f72222acb250869f476f8c7c1ff94d10c18",
+      "declaration" : "SeatbeltProofs.subpathBoundaryMatches(rootLen:targetLen:hasPrefix:rootIsSlash:nextCharIsSlash:)",
+      "line" : 32,
+      "path" : "Sources/AemiSeatbelt/SeatbeltProofs.swift",
+      "reference" : "smt2:subpathBoundaryMatches",
+      "role" : "realizes",
+      "statementFingerprint" : "5bff2aaab1840923806a5722afa780464b56a0231ef15411666d14ae470fa965"
+    },
+    {
+      "codeFingerprint" : "228ae1272da6a525a23f3f5abcd44d952612b44cb42623ea219390c610ba6e7a",
+      "declaration" : "SeatbeltProofs.nextParameterOrdinal(currentCount:)",
+      "line" : 62,
+      "path" : "Sources/AemiSeatbelt/SeatbeltProofs.swift",
+      "reference" : "smt2:nextParameterOrdinal",
+      "role" : "realizes",
+      "statementFingerprint" : "a1c8adfdf8858d59f5e771789a6770b1f014d79e03ed61e25154f333743dd43f"
+    }
+  ],
+  "findings" : [],
+  "provers" : [
+    {
+      "mode" : "solver",
+      "prover" : "smt2",
+      "solverChecksPassed" : 3,
+      "statementsChecked" : 12,
+      "toolchain" : "aemiformal",
+      "verificationPath" : "in-process-formalsat"
+    }
+  ],
+  "schemaVersion" : 1,
+  "status" : "verified",
+  "tcbAssumptions" : [
+    "Swift compiler (swiftc) and target platform semantics",
+    "SwiftSyntax source parser and AST token fingerprinting",
+    "smt2 SMT solver (aemiformal)"
+  ],
+  "tool" : "fcheck",
+  "version" : "0.12.3"
+}

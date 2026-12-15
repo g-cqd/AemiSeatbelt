@@ -1,0 +1,5 @@
+name = "AemiSeatbeltSpec"
+defaultTargets = ["AemiSeatbeltSpec"]
+
+[[lean_lib]]
+name = "AemiSeatbeltSpec"
