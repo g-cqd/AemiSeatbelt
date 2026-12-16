@@ -16,7 +16,7 @@ struct SBPLLexCLI {
             case "-h", "--help":
                 printUsage()
             case "-v", "--version":
-                print("sbpl-lex 0.1.1")
+                print("0.1.2")
             case "--stdin":
                 var input = ""
                 while let line = readLine(strippingNewline: false) { input += line }

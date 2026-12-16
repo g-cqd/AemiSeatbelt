@@ -18,7 +18,7 @@ struct SBPLConvertCLI {
             case .help:
                 printUsage()
             case .version:
-                print("sbpl-convert 0.1.1")
+                print("0.1.2")
             case .toJSON(let path):
                 toJSON(path: path)
             case .toSBPL(let path):
