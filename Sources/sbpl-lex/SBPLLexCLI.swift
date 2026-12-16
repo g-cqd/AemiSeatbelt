@@ -16,7 +16,7 @@ struct SBPLLexCLI {
             case "-h", "--help":
                 printUsage()
             case "-v", "--version":
-                print("0.1.2")
+                print("0.1.3")
             case "--stdin":
                 var input = ""
                 while let line = readLine(strippingNewline: false) { input += line }

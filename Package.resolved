@@ -1,5 +1,5 @@
 {
-  "originHash" : "2b7e81638083577ef9d9fbfcefcb06797898ee864cfe682a2277bfedb2edb421",
+  "originHash" : "5fcb25c42d53ff6f260c6ae30092435f45978dbdefbcd179688cebb3bb1cbdc4",
   "pins" : [
     {
       "identity" : "aemi",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiLisp.git",
       "state" : {
-        "revision" : "0b7ebbda0463f75e26867b342fded1e82fcb2e51",
-        "version" : "0.1.2"
+        "revision" : "829ee2e93c88513558137200ef9bf872515dd65e",
+        "version" : "0.2.0"
       }
     },
     {

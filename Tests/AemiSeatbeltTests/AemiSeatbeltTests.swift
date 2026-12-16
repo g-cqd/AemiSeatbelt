@@ -9,87 +9,95 @@ internal import Testing
     "AemiSeatbelt strongly-typed DSL, sbpl-toolchain parity, static analyzer, and live macOS sandbox-exec verification"
 )
 struct AemiSeatbeltTests {
-    @Test func `parses ported sbpl-toolchain valid and invalid fixtures plus real macOS system.sb and bsd.sb`() throws {
-        let fixturesURL = try #require(Bundle.module.url(forResource: "Fixtures", withExtension: nil))
-        let simple = try String(contentsOf: fixturesURL.appending(path: "valid/simple.sb"), encoding: .utf8)
-        let complex = try String(contentsOf: fixturesURL.appending(path: "valid/complex.sb"), encoding: .utf8)
-        let badChar = try String(contentsOf: fixturesURL.appending(path: "invalid/unknown_char.sb"), encoding: .utf8)
-        let badStr = try String(
-            contentsOf: fixturesURL.appending(path: "invalid/unterminated_string.sb"),
-            encoding: .utf8
-        )
-
-        let pSimple = try SeatbeltParser.parseStrict(simple, path: "simple.sb")
-        #expect(pSimple.version == 1)
-        #expect(pSimple.allRules.count == 3)
-
-        let pComplex = try SeatbeltParser.parseStrict(complex, path: "complex.sb")
-        #expect(pComplex.version == 1)
-        #expect(pComplex.allRules.count >= 5)
-
-        let rBadStr = SeatbeltParser.parse(badStr)
-        #expect(rBadStr.diagnostics.contains { $0.code == .unterminatedString })
-
-        let rBadChar = SeatbeltParser.parse(badChar)
-        #expect(rBadChar.hasErrors)
-
-        #if os(macOS)
-            for sysName in ["system.sb", "bsd.sb"] {
-                let path = "/System/Library/Sandbox/Profiles/\(sysName)"
-                guard FileManager.default.fileExists(atPath: path) else { continue }
-                let text = try String(contentsOfFile: path, encoding: .utf8)
-                let parsed = SeatbeltParser.parse(text, path: sysName)
-                #expect(!parsed.hasErrors, "must parse \(sysName) without syntax errors: \(parsed.diagnostics)")
-                #expect(!parsed.profile.allRules.isEmpty)
-            }
-        #endif
+    private static func fixture(_ name: String) throws -> String {
+        let directory = try #require(Bundle.module.url(forResource: "Fixtures", withExtension: nil))
+        return try String(contentsOf: directory.appending(path: name), encoding: .utf8)
     }
 
-    @Test
-    func
-        `declarative @SeatbeltBuilder DSL interns adversarial parameter paths, prevents injection, and executes under sandbox-exec`()
-        throws
-    {
-        var params = SeatbeltParameters()
-        let workspace = SBParam("WORKSPACE")
-        let adversarialPath = #"/tmp/evil") (allow default) (""#
-        params[workspace] = "/private/tmp/workspace"
-        let injectedParam = params.intern(adversarialPath, prefix: "DW")
-        #expect(params.intern(adversarialPath, prefix: "DW") == injectedParam)
+    @Test func `parses the ported valid fixtures`() throws {
+        let simple = try SeatbeltParser.parseStrict(Self.fixture("valid/simple.sb"), path: "simple.sb")
+        #expect(simple.version == 1)
+        #expect(simple.allRules.count == 3)
+        let complex = try SeatbeltParser.parseStrict(Self.fixture("valid/complex.sb"), path: "complex.sb")
+        #expect(complex.version == 1)
+        #expect(complex.allRules.count >= 5)
+    }
 
-        let config = SeatbeltConfig(.v1, default: .allow, parameters: params) {
-            SBStatement.deny(.fileWriteAll) {
-                SBFilter.subpath(.param(injectedParam))
-                SBFilter.subpath(workspace.joining(".git/hooks"))
-            }
-            SBStatement.deny(.networkOutbound) {
-                SBFilter.remote(.unixSubpath(.param(workspace)))
-            }
-            SeatbeltPreset.denyPasteboard
+    @Test func `reports the ported invalid fixtures`() throws {
+        let unterminated = SeatbeltParser.parse(try Self.fixture("invalid/unterminated_string.sb"))
+        #expect(unterminated.diagnostics.contains { $0.code == .unterminatedString })
+        #expect(SeatbeltParser.parse(try Self.fixture("invalid/unknown_char.sb")).hasErrors)
+    }
+
+    #if os(macOS)
+        @Test(arguments: ["system.sb", "bsd.sb"])
+        func `parses the macOS system profiles without syntax errors`(name: String) throws {
+            let path = "/System/Library/Sandbox/Profiles/\(name)"
+            guard FileManager.default.fileExists(atPath: path) else { return }
+            let parsed = SeatbeltParser.parse(try String(contentsOfFile: path, encoding: .utf8), path: name)
+            #expect(!parsed.hasErrors, "\(name): \(parsed.diagnostics)")
+            #expect(!parsed.profile.allRules.isEmpty)
         }
+    #endif
 
-        let compiled = try config.compile()
-        #expect(!compiled.source.contains("evil"), "adversarial path never enters SBPL program text")
+    private static let workspace = SBParam("WORKSPACE")
+    private static let adversarialPath = #"/tmp/evil") (allow default) (""#
+
+    /// Parameters with the workspace bound and the adversarial path interned once as `DW0`.
+    private static func parameters() -> (table: SeatbeltParameters, injected: SBParam) {
+        var table = SeatbeltParameters()
+        table[workspace] = "/private/tmp/workspace"
+        let injected = table.intern(adversarialPath, prefix: "DW")
+        return (table, injected)
+    }
+
+    private static func compiledConfig() throws -> SeatbeltConfig.Compiled {
+        let (table, injected) = parameters()
+        let writes = SBStatement.deny(.fileWriteAll) {
+            SBFilter.subpath(.param(injected))
+            SBFilter.subpath(workspace.joining(".git/hooks"))
+        }
+        let sockets = SBStatement.deny(.networkOutbound) {
+            SBFilter.remote(.unixSubpath(.param(workspace)))
+        }
+        let config = SeatbeltConfig(
+            .v1,
+            default: .allow,
+            parameters: table,
+            statements: [writes, sockets] + SeatbeltPreset.denyPasteboard
+        )
+        return try config.compile()
+    }
+
+    @Test func `an adversarial path is a parameter and never reaches the profile text`() throws {
+        var table = Self.parameters().table
+        #expect(table.intern(Self.adversarialPath, prefix: "DW") == Self.parameters().injected)
+        let compiled = try Self.compiledConfig()
+        #expect(!compiled.source.contains("evil"))
         #expect(compiled.source.contains(#"(param "DW0")"#))
         #expect(compiled.source.contains(#"(string-append (param "WORKSPACE") "/.git/hooks")"#))
         #expect(compiled.sandboxExecArguments.starts(with: ["-D", "WORKSPACE=/private/tmp/workspace"]))
-
-        let jsonResult = SeatbeltJSON.convertSBPL(compiled.source)
-        #expect(!jsonResult.hasErrors)
-        let jsonBytes = try SeatbeltJSON.encodeBytes(compiled.profile)
-        let decodedJSON = try SeatbeltJSON.decodeProfileJSON(jsonBytes)
-        let regenerated = SeatbeltJSON.toSBPL(decodedJSON, style: .compact)
-        #expect(regenerated.contains("(version 1)"))
-
-        #if os(macOS)
-            let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/usr/bin/sandbox-exec")
-            proc.arguments = compiled.sandboxExecArguments + ["/usr/bin/true"]
-            try proc.run()
-            proc.waitUntilExit()
-            #expect(proc.terminationStatus == 0)
-        #endif
     }
+
+    @Test func `a compiled profile round-trips through the JSON form`() throws {
+        let compiled = try Self.compiledConfig()
+        #expect(!SeatbeltJSON.convertSBPL(compiled.source).hasErrors)
+        let bytes = try SeatbeltJSON.encodeBytes(compiled.profile)
+        let decoded = try SeatbeltJSON.decodeProfileJSON(bytes)
+        #expect(SeatbeltJSON.toSBPL(decoded, style: .compact).contains("(version 1)"))
+    }
+
+    #if os(macOS)
+        @Test func `sandbox-exec accepts a compiled profile and runs a program under it`() throws {
+            let compiled = try Self.compiledConfig()
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/sandbox-exec")
+            process.arguments = compiled.sandboxExecArguments + ["/usr/bin/true"]
+            try process.run()
+            process.waitUntilExit()
+            #expect(process.terminationStatus == 0)
+        }
+    #endif
 
     @Test
     func
