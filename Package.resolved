@@ -1,13 +1,13 @@
 {
-  "originHash" : "fc5c9d792c8f505ba133e3d14f348a1bccf5c631f69aaa966484eb7868d7bdab",
+  "originHash" : "368795f3fc6e26dc311d2827930db504b56fd943f2afeeaef2fb7b0c0241c4ba",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "e9da48d3d816d372d44ec8d3e27480f9d29c90c2",
-        "version" : "0.1.8"
+        "revision" : "0ad5f1dd5e4ec43387421b4cafb3c1de794c93ff",
+        "version" : "0.1.9"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiLisp.git",
       "state" : {
-        "revision" : "5a416a43e10c81563d07e9488c28e3a1a493e90a",
-        "version" : "0.1.0"
+        "revision" : "2372448c3f691a703f610bef3c50b7299da2ce46",
+        "version" : "0.1.1"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Contracts.git",
       "state" : {
-        "revision" : "17f9ceec92b99a6fc5f4f9b7c318fe9098342f69",
-        "version" : "0.2.0"
+        "revision" : "3b54ed653b722e6b1e3a6ebb22c64a8d8283bd38",
+        "version" : "0.2.7"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-asn1.git",
       "state" : {
-        "revision" : "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
-        "version" : "1.7.6"
+        "revision" : "ce3646c28fe4db327f058be564f51229adcaa9ef",
+        "version" : "1.8.0"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-crypto.git",
       "state" : {
-        "revision" : "b0b1963823fe828065ef49c09c8c9489f43cf7be",
-        "version" : "5.2.0"
+        "revision" : "c6588776c40292b7f35e58d98dd38366e5585a04",
+        "version" : "5.3.0"
       }
     },
     {

@@ -1,8 +1,9 @@
+// @dl:disable structural-clone -- ergonomic variadic, array, and @SBFilterBuilder allow/deny DSL overloads
 internal import AemiLisp
 
 /// SwiftUI / `AemiCSS`-grade statement constructors for `@SeatbeltBuilder` blocks.
 extension SBStatement {
-    private static let zeroSpan = LispByteSpan(start: 0, end: 0)
+    private static var zeroSpan: LispByteSpan { LispByteSpan(start: 0, end: 0) }
 
     public static func importProfile(_ name: String) -> Self {
         .importProfile(name, span: zeroSpan)
@@ -74,3 +75,4 @@ extension SBStatement {
         .withFilter(filter, body(), span: zeroSpan)
     }
 }
+// @dl:enable structural-clone

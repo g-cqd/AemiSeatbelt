@@ -28,7 +28,7 @@ public enum SeatbeltProofs {
     }
 
     /// Proves that `subpath` matching never falsely accepts a sibling directory sharing a string prefix
-    /// (e.g. `/Users/gc/app` must NOT match `/Users/gc/apple` where `nextCharIsSlash == 0` and `targetLen > rootLen`).
+    /// (e.g. `/srv/gc/app` must NOT match `/srv/gc/apple` where `nextCharIsSlash == 0` and `targetLen > rootLen`).
     @Proof(.realizes, .smt2("subpathBoundaryMatches"))
     @Spec(
         requires: [

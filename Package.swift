@@ -2,6 +2,7 @@
 import PackageDescription
 
 let typeCheckBudgetMS = Context.environment["AEMI_TYPECHECK_BUDGET_MS"].flatMap { Int($0) } ?? 100
+let testTypeCheckBudgetMS = max(300, typeCheckBudgetMS)
 let timingFlags: [SwiftSetting] = [
     .unsafeFlags([
         "-Xfrontend", "-warn-long-function-bodies=\(typeCheckBudgetMS)",
@@ -11,8 +12,8 @@ let timingFlags: [SwiftSetting] = [
 
 let testTimingFlags: [SwiftSetting] = [
     .unsafeFlags([
-        "-Xfrontend", "-warn-long-function-bodies=300",
-        "-Xfrontend", "-warn-long-expression-type-checking=300",
+        "-Xfrontend", "-warn-long-function-bodies=\(testTypeCheckBudgetMS)",
+        "-Xfrontend", "-warn-long-expression-type-checking=\(testTypeCheckBudgetMS)",
         "-enable-actor-data-race-checks"
     ])
 ]
@@ -41,7 +42,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.8"),
         .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.9"),
-        .package(url: "https://github.com/g-cqd/AemiLisp.git", from: "0.1.0"),
+        .package(url: "https://github.com/g-cqd/AemiLisp.git", from: "0.1.1"),
         .package(url: "https://github.com/g-cqd/AemiRegex.git", from: "0.1.2"),
         .package(url: "https://github.com/g-cqd/Contracts.git", from: "0.2.0")
     ],

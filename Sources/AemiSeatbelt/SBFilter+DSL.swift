@@ -1,8 +1,9 @@
+// @dl:disable structural-clone -- ergonomic variadic and array leading-dot DSL overloads
 internal import AemiLisp
 
 /// SwiftUI / `AemiCSS`-grade leading-dot filter constructors for `SBFilter`.
 extension SBFilter {
-    private static let zeroSpan = LispByteSpan(start: 0, end: 0)
+    private static var zeroSpan: LispByteSpan { LispByteSpan(start: 0, end: 0) }
 
     private static func pathFilter(_ kind: FilterType, _ exprs: [SBStringExpr]) -> Self {
         .path(kind, exprs, span: zeroSpan)
@@ -12,7 +13,6 @@ extension SBFilter {
         .predicate(name: name, arguments: exprs.map { $0.toLispValue() }, span: zeroSpan)
     }
 
-    // @dl:disable structural-clone -- ergonomic variadic and array leading-dot DSL overloads for subpath/literal/prefix
     public static func subpath(_ paths: SBStringExpr...) -> Self { pathFilter(.subpath, paths) }
     public static func subpath(_ paths: [SBStringExpr]) -> Self { pathFilter(.subpath, paths) }
 
@@ -30,7 +30,6 @@ extension SBFilter {
 
     public static func prefix(_ paths: SBStringExpr...) -> Self { pathFilter(.prefix, paths) }
     public static func prefix(_ paths: [SBStringExpr]) -> Self { pathFilter(.prefix, paths) }
-    // @dl:enable structural-clone
 
     public static func regex(_ patterns: String...) -> Self {
         .regex(patterns, span: zeroSpan)
@@ -101,3 +100,4 @@ extension SBFilter {
             : .requireNot(.requireAny(items, span: zeroSpan), span: zeroSpan)
     }
 }
+// @dl:enable structural-clone

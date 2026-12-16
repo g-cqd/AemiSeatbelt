@@ -16,7 +16,7 @@ struct SBPLLexCLI {
             case "-h", "--help":
                 printUsage()
             case "-v", "--version":
-                print("sbpl-lex 0.1.0 (AemiSeatbelt)")
+                print("sbpl-lex 0.1.1")
             case "--stdin":
                 var input = ""
                 while let line = readLine(strippingNewline: false) { input += line }

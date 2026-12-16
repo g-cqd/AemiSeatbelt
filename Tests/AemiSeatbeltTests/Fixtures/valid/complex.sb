@@ -32,4 +32,4 @@
 
 ; Raw strings
 (allow file-read-data
-  (regex #"^/Users/[^/]+/Library/"))
+  (regex #"^/srv/[^/]+/Library/"))

@@ -18,7 +18,7 @@ struct SBPLConvertCLI {
             case .help:
                 printUsage()
             case .version:
-                print("sbpl-convert 0.1.0 (AemiSeatbelt)")
+                print("sbpl-convert 0.1.1")
             case .toJSON(let path):
                 toJSON(path: path)
             case .toSBPL(let path):

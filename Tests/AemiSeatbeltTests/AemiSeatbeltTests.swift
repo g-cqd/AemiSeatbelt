@@ -95,8 +95,8 @@ struct AemiSeatbeltTests {
     func
         `SeatbeltAnalyzer catches invalid regexes via AemiRegex, unresolved Darwin /tmp symlinks, redundant subpaths, and sibling boundary safety`()
     {
-        #expect(SeatbeltAnalyzer.subpathCovers(root: "/Users/gc/app", target: "/Users/gc/app/src"))
-        #expect(!SeatbeltAnalyzer.subpathCovers(root: "/Users/gc/app", target: "/Users/gc/apple"))
+        #expect(SeatbeltAnalyzer.subpathCovers(root: "/srv/workspace/app", target: "/srv/workspace/app/src"))
+        #expect(!SeatbeltAnalyzer.subpathCovers(root: "/srv/workspace/app", target: "/srv/workspace/apple"))
 
         let profileText = #"""
             (version 1)
