@@ -9,7 +9,7 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 
 | Package | Version | Revision | Direct | License | Source |
 | --- | --- | --- | --- | --- | --- |
-| `aemi` | 0.1.9 | `0ad5f1dd5e4e` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
+| `aemi` | 0.1.10 | `2e293d38d929` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
 | `aemijson` | 0.2.9 | `eaa5f84bbc61` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
 | `aemilisp` | 0.2.0 | `829ee2e93c88` | yes | MIT | <https://github.com/g-cqd/AemiLisp.git> |
 | `aemiregex` | 0.1.2 | `9fd96954b941` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
