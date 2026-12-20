@@ -1,5 +1,5 @@
 {
-  "originHash" : "5fcb25c42d53ff6f260c6ae30092435f45978dbdefbcd179688cebb3bb1cbdc4",
+  "originHash" : "bbe7f3cf027a66c7840606a16c8529141c403918d6b4de531b3aafddee7d5a9f",
   "pins" : [
     {
       "identity" : "aemi",
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Contracts.git",
       "state" : {
-        "revision" : "3b54ed653b722e6b1e3a6ebb22c64a8d8283bd38",
-        "version" : "0.2.7"
+        "revision" : "8c59e90a7572a20366a5f74de52eee77716fc737",
+        "version" : "0.2.8"
       }
     },
     {

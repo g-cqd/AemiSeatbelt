@@ -40,11 +40,11 @@ let package = Package(
         .executable(name: "sbpl-convert", targets: ["sbpl-convert"])
     ],
     dependencies: [
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.8"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.9"),
         .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.9"),
         .package(url: "https://github.com/g-cqd/AemiLisp.git", from: "0.2.0"),
         .package(url: "https://github.com/g-cqd/AemiRegex.git", from: "0.1.2"),
-        .package(url: "https://github.com/g-cqd/Contracts.git", from: "0.2.0")
+        .package(url: "https://github.com/g-cqd/Contracts.git", from: "0.2.8")
     ],
     targets: [
         .target(

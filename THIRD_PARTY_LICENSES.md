@@ -13,7 +13,7 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 | `aemijson` | 0.2.9 | `eaa5f84bbc61` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
 | `aemilisp` | 0.2.0 | `829ee2e93c88` | yes | MIT | <https://github.com/g-cqd/AemiLisp.git> |
 | `aemiregex` | 0.1.2 | `9fd96954b941` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
-| `contracts` | 0.2.7 | `3b54ed653b72` | yes | MIT | <https://github.com/g-cqd/Contracts.git> |
+| `contracts` | 0.2.8 | `8c59e90a7572` | yes | MIT | <https://github.com/g-cqd/Contracts.git> |
 | `swift-asn1` | 1.8.0 | `ce3646c28fe4` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
 | `swift-collections` | 1.7.7 | `1fafba0208bc` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
 | `swift-crypto` | 5.3.0 | `c6588776c402` | no | Apache-2.0 | <https://github.com/apple/swift-crypto.git> |
