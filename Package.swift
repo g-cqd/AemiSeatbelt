@@ -40,7 +40,7 @@ let package = Package(
         .executable(name: "sbpl-convert", targets: ["sbpl-convert"])
     ],
     dependencies: [
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.10"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.12"),
         .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.9"),
         .package(url: "https://github.com/g-cqd/AemiLisp.git", from: "0.2.0"),
         .package(url: "https://github.com/g-cqd/AemiRegex.git", from: "0.1.2"),
