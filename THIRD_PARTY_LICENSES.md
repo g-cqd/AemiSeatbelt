@@ -9,10 +9,10 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 
 | Package | Version | Revision | Direct | License | Source |
 | --- | --- | --- | --- | --- | --- |
-| `aemi` | 0.1.13 | `8ff2d82f7f97` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
-| `aemijson` | 0.2.10 | `d2c069edb9d4` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
+| `aemi` | 0.1.14 | `078c7abd12ea` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
+| `aemijson` | 0.2.12 | `fb0e5e131c82` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
 | `aemilisp` | 0.2.1 | `03e0d66e63ec` | yes | MIT | <https://github.com/g-cqd/AemiLisp.git> |
-| `aemiregex` | 0.1.2 | `9fd96954b941` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
+| `aemiregex` | 0.1.3 | `f2f0ee5c6623` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
 | `contracts` | 0.2.8 | `8c59e90a7572` | yes | MIT | <https://github.com/g-cqd/Contracts.git> |
 | `swift-asn1` | 1.8.0 | `ce3646c28fe4` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
 | `swift-collections` | 1.7.7 | `1fafba0208bc` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
